@@ -17,6 +17,32 @@ export const formatDate = (date) => {
   });
 };
 
+
+export const formatDateTime = (date) => {
+  return new Date(date).toLocaleString('en-KE', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+};
+
+
+export const formatNumber = (value, options = {}) => {
+  const number = Number(value);
+
+  if (Number.isNaN(number)) return '0';
+
+  return new Intl.NumberFormat('en-KE', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+    ...options
+  }).format(number);
+};
+
+
+
 export const formatTime = (date) => {
   return new Date(date).toLocaleTimeString('en-KE', {
     hour: '2-digit',
